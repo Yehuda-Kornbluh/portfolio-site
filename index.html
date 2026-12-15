@@ -7,37 +7,165 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1117'/><text x='50' y='67' font-family='sans-serif' font-size='48' font-weight='bold' fill='%2358a6ff' text-anchor='middle'>YK</text></svg>">
   <style>
     :root {
-      --bg: #090d14;
-      --card: rgba(22, 27, 34, 0.72);
+      --bg: #080b11;
+      --section-box: rgba(15, 19, 28, 0.85);
+      --card: rgba(22, 27, 38, 0.88);
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #58a6ff;
       --accent-glow: rgba(88, 166, 255, 0.16);
-      --border: rgba(240, 246, 252, 0.1);
+      --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 139, 253, 0.16), transparent 38%),
-        radial-gradient(circle at 85% 75%, rgba(137, 87, 229, 0.12), transparent 42%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        radial-gradient(circle at 15% 10%, rgba(56, 139, 253, 0.15), transparent 38%),
+        radial-gradient(circle at 85% 75%, rgba(137, 87, 229, 0.11), transparent 42%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
-      padding: 2.5rem 1.5rem;
       min-height: 100vh;
     }
-    .container { max-width: 920px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
+
+    /* Floating Pill Navigation Bar */
+    .nav-wrapper {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      padding: 0 1.25rem;
+      margin-top: 1rem;
     }
+    .navbar {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(15, 19, 28, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.65rem 0.85rem 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #0d1117;
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .nav-handle {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .nav-cta {
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(10, 13, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .nav-cta:hover {
+      border-color: var(--accent);
+      background: rgba(88, 166, 255, 0.14);
+    }
+    .nav-menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 13, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .nav-menu-btn:hover {
+      border-color: var(--accent);
+      background: rgba(88, 166, 255, 0.14);
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .nav-handle { display: none; }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Floating Outer Section Boxes */
+    .panel {
+      background: var(--section-box);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+
     .eyebrow {
       display: inline-block;
       font-size: 0.78rem;
@@ -52,7 +180,7 @@
       margin-bottom: 0.85rem;
     }
     h1 {
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       margin-bottom: 0.35rem;
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, #ffffff 0%, #a5d6ff 100%);
@@ -60,7 +188,7 @@
       -webkit-text-fill-color: transparent;
     }
     .subtitle { color: var(--accent); font-size: 1.15rem; font-weight: 500; }
-    .bio { color: var(--muted); margin-top: 0.75rem; max-width: 720px; }
+    .bio { color: var(--muted); margin-top: 0.85rem; max-width: 680px; font-size: 1rem; }
 
     /* Rounded Square Social Icon Buttons */
     .social-icons {
@@ -73,11 +201,12 @@
       width: 54px;
       height: 54px;
       border-radius: 16px;
-      background: rgba(22, 27, 34, 0.85);
+      background: var(--card);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .icon-tile:hover {
@@ -98,28 +227,26 @@
     .icon-badge.linkedin { background: #0a66c2; color: #ffffff; }
     .icon-badge.github { background: #8957e5; color: #ffffff; }
 
-    section { margin-bottom: 2.75rem; }
     .section-eyebrow {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 0.25rem;
     }
-    h2 { font-size: 1.5rem; color: #ffffff; margin-bottom: 1.15rem; }
+    h2 { font-size: 1.55rem; color: #ffffff; margin-bottom: 1.35rem; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.15rem;
       align-items: start;
     }
     .card {
       background: var(--card);
-      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 1.35rem;
       display: flex;
       flex-direction: column;
@@ -127,20 +254,20 @@
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(88, 166, 255, 0.45);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+      border-color: rgba(88, 166, 255, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
     .company-logo {
       width: 44px;
       height: 44px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: #ffffff;
       color: #c8102e;
       font-weight: 800;
@@ -150,6 +277,19 @@
       align-items: center;
       justify-content: center;
     }
+    .project-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+    .project-logo.cli { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .project-logo.dns { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .project-logo.nginx { background: linear-gradient(135deg, #059669, #047857); }
+
     .ext-link {
       width: 32px;
       height: 32px;
@@ -167,29 +307,29 @@
       border-color: rgba(255, 255, 255, 0.25);
     }
     .card h3 { font-size: 1.08rem; color: #ffffff; margin-bottom: 0.35rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
 
-    /* Interactive Roles Dropdown */
-    details.roles-dropdown {
-      margin-top: 0.75rem;
+    /* Interactive Dropdowns (Roles & Project Details) */
+    details.card-dropdown {
+      margin-top: 0.65rem;
     }
-    details.roles-dropdown summary {
+    details.card-dropdown summary {
       list-style: none;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       user-select: none;
       padding: 0.25rem 0;
     }
-    details.roles-dropdown summary::-webkit-details-marker { display: none; }
-    details.roles-dropdown summary .chevron {
+    details.card-dropdown summary::-webkit-details-marker { display: none; }
+    details.card-dropdown summary .chevron {
       transition: transform 0.2s ease;
     }
-    details.roles-dropdown[open] summary .chevron {
+    details.card-dropdown[open] summary .chevron {
       transform: rotate(180deg);
     }
     .role-list {
@@ -216,6 +356,14 @@
       color: var(--muted);
       margin-top: 0.2rem;
     }
+    .details-body {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
 
     .skills {
       display: flex;
@@ -224,9 +372,8 @@
     }
     .skill-pill {
       background: var(--card);
-      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      padding: 0.4rem 0.85rem;
+      padding: 0.42rem 0.9rem;
       border-radius: 999px;
       font-size: 0.88rem;
       color: var(--text);
@@ -242,7 +389,7 @@
       align-self: flex-start;
       font-size: 0.78rem;
       padding: 0.2rem 0.65rem;
-      border-radius: 4px;
+      border-radius: 6px;
       background: rgba(88, 166, 255, 0.15);
       color: var(--accent);
       font-weight: 500;
@@ -251,11 +398,11 @@
       background: rgba(63, 185, 80, 0.15);
       color: #3fb950;
     }
+
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
+      padding: 0.75rem 0.5rem 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -263,20 +410,137 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    /* Popup Modal Dialog */
+    dialog.contact-modal {
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(240, 246, 252, 0.14);
+      border-radius: 20px;
+      background: rgba(18, 23, 32, 0.95);
+      backdrop-filter: blur(18px);
+      color: var(--text);
+      max-width: 420px;
+      width: calc(100% - 2rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(88, 166, 255, 0.14);
+    }
+    dialog.contact-modal::backdrop {
+      background: rgba(4, 7, 12, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .modal-body { padding: 1.6rem; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .modal-header h3 { font-size: 1.2rem; color: #ffffff; }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { color: #ffffff; }
+    .modal-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(9, 13, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+    .email-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+    .copy-btn {
+      background: rgba(88, 166, 255, 0.16);
+      border: 1px solid rgba(88, 166, 255, 0.4);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); color: #090d14; }
+    .modal-actions { display: flex; gap: 0.75rem; }
+    .modal-btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+    .modal-btn.primary {
+      background: var(--accent);
+      color: #090d14;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .modal-btn:hover { text-decoration: none; border-color: var(--accent); }
   </style>
 </head>
 <body>
+  <div class="nav-wrapper">
+    <nav class="navbar">
+      <a class="nav-brand" href="#">
+        <div class="nav-logo">YK</div>
+        <div>
+          <div class="nav-name">Yehuda Kornbluh</div>
+          <div class="nav-handle">@yehudakornbluh</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-cta" type="button" onclick="document.getElementById('contactModal').showModal()">Contact</button>
+        <button class="nav-menu-btn" type="button" onclick="document.getElementById('contactModal').showModal()" aria-label="Menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
   <div class="container">
-    <header>
+    <!-- Floating Box 1: Hero -->
+    <header class="panel">
       <span class="eyebrow">Open to Desktop Support &amp; IT Infrastructure Roles</span>
       <h1>Yehuda Kornbluh</h1>
       <p class="subtitle">IT Support &amp; Infrastructure Specialist | Desktop Support, Linux &amp; Cloud</p>
       <p class="bio">
-        CompTIA A+ certified IT specialist with Level 1 &amp; Level 2 enterprise Desktop Support experience—proficient in Windows/macOS administration, Microsoft 365, network troubleshooting, and hands-on Linux &amp; cloud infrastructure.
+        Tech-driven IT professional at the start of my career—passionate about solving real-world support problems, building reliable systems, and growing every day in enterprise IT and cloud infrastructure.
       </p>
 
       <div class="social-icons">
-        <!-- X (Twitter) -->
         <a class="icon-tile" href="https://x.com/yehudakornbluh" target="_blank" rel="noopener" aria-label="X (Twitter)">
           <span class="icon-badge x">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -285,17 +549,15 @@
           </span>
         </a>
 
-        <!-- Email -->
-        <a class="icon-tile" href="mailto:yakornbluh@gmail.com" aria-label="Email">
+        <button class="icon-tile" type="button" onclick="document.getElementById('contactModal').showModal()" aria-label="Email">
           <span class="icon-badge mail">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="3"/>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
           </span>
-        </a>
+        </button>
 
-        <!-- LinkedIn -->
         <a class="icon-tile" href="https://www.linkedin.com/in/yehuda-kornbluh" target="_blank" rel="noopener" aria-label="LinkedIn">
           <span class="icon-badge linkedin">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -304,7 +566,6 @@
           </span>
         </a>
 
-        <!-- GitHub -->
         <a class="icon-tile" href="https://github.com/Yehuda-Kornbluh" target="_blank" rel="noopener" aria-label="GitHub">
           <span class="icon-badge github">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -315,16 +576,19 @@
       </div>
     </header>
 
-    <section id="experience">
+    <!-- Floating Box 2: Experience -->
+    <section id="experience" class="panel">
+      <div class="section-eyebrow">Experience</div>
       <h2>Experience</h2>
 
       <div class="grid">
-        <!-- B&H Photo Card with Interactive Roles Dropdown -->
+        <!-- B&H Photo Card -->
         <div class="card">
           <div>
             <div class="card-top">
               <div class="company-logo">B&amp;H</div>
-<a class="ext-link" href="https://www.bhphotovideo.com" target="_blank" rel="noopener" title="Visit B&amp;H Photo Video">                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <a class="ext-link" href="https://www.bhphotovideo.com" target="_blank" rel="noopener" title="Visit B&amp;H Photo Video">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                   <polyline points="15 3 21 3 21 9"/>
                   <line x1="10" y1="14" x2="21" y2="3"/>
@@ -332,7 +596,7 @@
               </a>
             </div>
             <h3>B&amp;H Photo</h3>
-            <details class="roles-dropdown" open>
+            <details class="card-dropdown" open>
               <summary>
                 <span>View roles</span>
                 <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -373,7 +637,114 @@
       </div>
     </section>
 
-    <section>
+    <!-- Floating Box 3: Projects -->
+    <section id="projects" class="panel">
+      <div class="section-eyebrow">Projects</div>
+      <h2>What I'm Working On</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="project-logo cli">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </div>
+              <a class="ext-link" href="https://github.com/Yehuda-Kornbluh/devops-lab" target="_blank" rel="noopener" title="View on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </div>
+            <h3>Linux &amp; Git CLI Lab</h3>
+            <details class="card-dropdown">
+              <summary>
+                <span>View project details</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </summary>
+              <div class="details-body">
+                Command-line troubleshooting and automation habits using POSIX permissions, log filtering, Bash scripting, and Git branch workflows.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="project-logo dns">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <a class="ext-link" href="https://github.com/Yehuda-Kornbluh/portfolio-site" target="_blank" rel="noopener" title="View on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </div>
+            <h3>Custom DNS &amp; HTTPS Portfolio</h3>
+            <details class="card-dropdown">
+              <summary>
+                <span>View project details</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </summary>
+              <div class="details-body">
+                Version-controlled static portfolio deployed via GitHub Pages with custom domain DNS records (A/CNAME) and enforced SSL/TLS encryption.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="project-logo nginx">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                  <line x1="6" y1="6" x2="6.01" y2="6"/>
+                  <line x1="6" y1="18" x2="6.01" y2="18"/>
+                </svg>
+              </div>
+              <a class="ext-link" href="https://github.com/Yehuda-Kornbluh" target="_blank" rel="noopener" title="View on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </div>
+            <h3>Ubuntu Linux Server &amp; Nginx</h3>
+            <details class="card-dropdown">
+              <summary>
+                <span>View project details</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </summary>
+              <div class="details-body">
+                Provisioned a headless Ubuntu Server VM, configured OpenSSH remote administration, and deployed an Nginx web server via Git.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Box 4: Skills -->
+    <section id="skills" class="panel">
       <div class="section-eyebrow">Capabilities</div>
       <h2>Core Skills &amp; Tools</h2>
       <div class="skills">
@@ -391,36 +762,6 @@
       </div>
     </section>
 
-    <section id="projects">
-      <div class="section-eyebrow">Labs &amp; Builds</div>
-      <h2>Hands-On Infrastructure Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <h3>Linux &amp; Git CLI Lab</h3>
-            <p>Command-line troubleshooting and automation habits using POSIX permissions, log filtering, Bash scripting, and Git workflows.</p>
-          </div>
-          <span class="tag done">Completed</span>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3>Custom DNS &amp; HTTPS Portfolio</h3>
-            <p>Version-controlled static portfolio deployed via GitHub Pages with custom domain DNS records (A/CNAME) and enforced SSL/TLS encryption.</p>
-          </div>
-          <span class="tag done">Live</span>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3>Ubuntu Linux Server &amp; Nginx</h3>
-            <p>Provisioned a headless Ubuntu Server VM, configured OpenSSH remote administration, and deployed an Nginx web server via Git.</p>
-          </div>
-          <span class="tag done">Completed</span>
-        </div>
-      </div>
-    </section>
-
     <footer>
       <span>&copy; 2026 Yehuda Kornbluh</span>
       <span>
@@ -428,5 +769,33 @@
       </span>
     </footer>
   </div>
+
+  <!-- Contact Popup Modal -->
+  <dialog id="contactModal" class="contact-modal" onclick="if (event.target === this) this.close()">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h3>Get in Touch</h3>
+        <button class="modal-close" type="button" onclick="document.getElementById('contactModal').close()" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-sub">Feel free to reach out about Desktop Support or IT Infrastructure opportunities.</p>
+      <div class="email-box">
+        <span class="email-text" id="emailText">yakornbluh@gmail.com</span>
+        <button class="copy-btn" type="button" id="copyBtn" onclick="copyEmail()">Copy</button>
+      </div>
+      <div class="modal-actions">
+        <a class="modal-btn primary" href="mailto:yakornbluh@gmail.com">Send Email</a>
+        <a class="modal-btn" href="https://www.linkedin.com/in/yehuda-kornbluh" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText('yakornbluh@gmail.com');
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    }
+  </script>
 </body>
 </html>
